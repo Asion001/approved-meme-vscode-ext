@@ -1,0 +1,60 @@
+{
+  "name": "approved-meme-vscode-ext",
+  "displayName": "Approved Meme",
+  "description": "Show an approved video meme with sound when you approve a GitHub PR",
+  "version": "1.0.0",
+  "publisher": "approved-meme",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:approved-meme.showApprovedMeme"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "approved-meme.showApprovedMeme",
+        "title": "Show Approved Meme"
+      }
+    ],
+    "configuration": {
+      "title": "Approved Meme",
+      "properties": {
+        "approvedMeme.videoPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the approved meme video file. Leave empty to use default."
+        },
+        "approvedMeme.autoPlayOnApproval": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically play the meme when approving a GitHub PR"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo 'No linting configured'"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-electron": "^2.5.2",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "github",
+    "pull-request",
+    "meme",
+    "approved"
+  ],
+  "author": "",
+  "license": "ISC"
+}
