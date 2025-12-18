@@ -121,7 +121,7 @@ function getWebviewContent(webview: vscode.Webview, context: vscode.ExtensionCon
         if (video) {
             video.volume = 0.7; // Set volume to 70%
             video.play().catch(err => {
-                console.log('Autoplay prevented:', err);
+                console.log('Video autoplay was blocked by browser. Click the video to play manually.', err);
             });
         }
     </script>
@@ -148,8 +148,14 @@ function setupGitHubPRListener(context: vscode.ExtensionContext) {
         console.log('GitHub Pull Requests extension found!');
         
         // Listen for commands that indicate PR approval
-        // Note: This is a simplified approach. In a production extension,
-        // you would need to properly integrate with the GitHub PR extension API
+        // Note: This feature currently requires manual triggering via the command palette.
+        // Automatic PR detection is not yet implemented. The GitHub PR extension API
+        // would need to be integrated to automatically detect approval events.
+        // For now, users can manually trigger the meme using the 'Show Approved Meme' command.
+        // Register internal command for future GitHub PR integration
+        // This is an internal hook that will be called when PR approval is detected.
+        // It's not exposed in package.json contributes.commands as it's not meant for direct user invocation.
+        // The GitHub PR extension or future webhook integration will call this command programmatically.
         const commandDisposable = vscode.commands.registerCommand(
             'approved-meme.onPRApproved',
             () => {
